@@ -1,26 +1,26 @@
-name: VPN Gate Node Check
+名字: VPN Gate Node Check
 
 # 模板仓库默认不自动运行；Fork 后如需定时更新，取消下方 schedule 两行的 # 注释即可。
 # 额度建议：Cloudflare Workers 免费日额 10 万次，设每 2~4 小时一次（如 '0 */2 * * *'），
 # 单次检测约消耗 150~200 次请求（全天仅占 ~2%）；仓库连续 60 天无提交会自动暂停定时任务。
 
 on:
-  # schedule:
-  #   - cron: '0 */2 * * *'
+  schedule:
+    - cron: '0 */2 * * *'
   workflow_dispatch:
     inputs:
       max_nodes:
-        description: '最多检测多少个节点（默认 150 保护 CF 免费额度，0 = 全部）'
+        描述: '最多检测多少个节点（默认 150 保护 CF 免费额度，0 = 全部）'
         required: false
-        default: '150'
+        默认: '150'
       concurrency:
-        description: '并发数（建议 16–24，过高易触发 Worker 限流）'
+        描述: '并发数（建议 16–24，过高易触发 Worker 限流）'
         required: false
-        default: '20'
+        默认: '20'
       timeout:
-        description: '单节点检测超时（秒）'
+        描述: '单节点检测超时（秒）'
         required: false
-        default: '25'
+        默认: '25'
 
 permissions:
   contents: read
