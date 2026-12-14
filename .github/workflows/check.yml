@@ -1,26 +1,26 @@
-名字: VPN Gate Node Check
+name: VPN Gate Node Check
 
 # 模板仓库默认不自动运行；Fork 后如需定时更新，取消下方 schedule 两行的 # 注释即可。
 # 额度建议：Cloudflare Workers 免费日额 10 万次，设每 2~4 小时一次（如 '0 */2 * * *'），
 # 单次检测约消耗 150~200 次请求（全天仅占 ~2%）；仓库连续 60 天无提交会自动暂停定时任务。
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'
+  # schedule:
+  #   - cron: '0 */2 * * *'
   workflow_dispatch:
     inputs:
       max_nodes:
-        描述: '最多检测多少个节点（默认 150 保护 CF 免费额度，0 = 全部）'
+        description: '最多检测多少个节点（默认 150 保护 CF 免费额度，0 = 全部）'
         required: false
-        默认: '150'
+        default: '150'
       concurrency:
-        描述: '并发数（建议 16–24，过高易触发 Worker 限流）'
+        description: '并发数（建议 16–24，过高易触发 Worker 限流）'
         required: false
-        默认: '20'
+        default: '20'
       timeout:
-        描述: '单节点检测超时（秒）'
+        description: '单节点检测超时（秒）'
         required: false
-        默认: '25'
+        default: '25'
 
 permissions:
   contents: read
@@ -109,30 +109,30 @@ jobs:
           cat /tmp/pages.json 2>/dev/null || true
           exit 1
 
-      - name: Setup Pages
+      - 名字: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload artifact
+      - 名字: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: 公共
 
   deploy:
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
-      name: github-pages
+      名字: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Wait for artifact propagation
+      - 名字: Wait for artifact propagation
         run: sleep 5
 
-      - name: Deploy to GitHub Pages
+      - 名字: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
 
-      - name: Show site URL
+      - 名字: Show site URL
         run: |
           echo "订阅地址：https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/nodes.txt"
           echo "仪表盘：  https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
